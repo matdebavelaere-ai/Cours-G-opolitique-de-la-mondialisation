@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Géopolitique de la Mondialisation — Cours Master</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0f14;
+    --paper: #f5f0e8;
+    --cream: #ede8d8;
+    --gold: #b8962e;
+    --gold-light: #d4af37;
+    --rust: #8b3a2f;
+    --navy: #1a2744;
+    --navy-mid: #243460;
+    --slate: #4a5568;
+    --muted: #6b7280;
+    --border: #d4c9a8;
+    --accent-finance: #1a6b5a;
+    --accent-industry: #7a3b1e;
+    --accent-energy: #8b5e00;
+    --accent-defense: #3b2a6b;
+    --chart-1: #b8962e;
+    --chart-2: #1a2744;
+    --chart-3: #8b3a2f;
+    --chart-4: #1a6b5a;
+    --chart-5: #6b4c9a;
+    --chart-6: #2e6b8b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    color: var(--paper);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px 50px;
+    position: relative;
+    z-index: 2;
+  }
+  .header-rule {
+    width: 60px; height: 3px;
+    background: var(--gold);
+    margin-bottom: 24px;
+  }
+  .course-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .site-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: #fff;
+    max-width: 750px;
+  }
+  .site-header h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .header-meta {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 13px;
+    color: #aab4c8;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .header-meta span { display: flex; align-items: center; gap: 6px; }
+  .header-bg-deco {
+    position: absolute;
+    right: -80px; top: -60px;
+    width: 500px; height: 500px;
+    border: 1px solid rgba(184,150,46,0.15);
+    border-radius: 50%;
+    z-index: 1;
+  }
+  .header-bg-deco::after {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border: 1px solid rgba(184,150,46,0.1);
+    border-radius: 50%;
+  }
+
+  /* ── NAV ── */
+  .toc-nav {
+    background: var(--cream);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .toc-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+  }
+  .toc-inner::-webkit-scrollbar { height: 3px; }
+  .toc-inner::-webkit-scrollbar-thumb { background: var(--gold); }
+  .toc-inner a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--slate);
+    padding: 14px 16px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toc-inner a:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ── LAYOUT ── */
+  .main-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* ── ABSTRACT ── */
+  .abstract {
+    border-left: 4px solid var(--gold);
+    padding: 24px 32px;
+    background: #ece7d4;
+    margin: 48px 0 56px;
+    border-radius: 0 4px 4px 0;
+  }
+  .abstract-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .abstract p { font-size: 15.5px; color: var(--slate); line-height: 1.7; }
+
+  /* ── SECTIONS ── */
+  section {
+    margin-bottom: 72px;
+    scroll-margin-top: 60px;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--border);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: -4px;
+  }
+  .section-titles h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+  .section-titles .subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Colored section accents */
+  .sec-finance .section-num { color: rgba(26,107,90,0.18); }
+  .sec-finance .section-titles h2 { color: var(--accent-finance); }
+  .sec-industry .section-num { color: rgba(122,59,30,0.18); }
+  .sec-industry .section-titles h2 { color: var(--accent-industry); }
+  .sec-energy .section-num { color: rgba(139,94,0,0.18); }
+  .sec-energy .section-titles h2 { color: var(--accent-energy); }
+  .sec-defense .section-num { color: rgba(59,42,107,0.18); }
+  .sec-defense .section-titles h2 { color: var(--accent-defense); }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 36px 0 12px;
+  }
+  h4 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin: 24px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  p { margin-bottom: 16px; }
+
+  /* ── DEFINITION BOXES ── */
+  .def-box {
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--navy);
+    background: #faf7f0;
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-radius: 0 0 4px 4px;
+  }
+  .def-box .def-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .def-box p { margin: 0; font-size: 15px; line-height: 1.65; }
+  .def-box strong { color: var(--navy); }
+
+  /* ── KEY DATA BLOCKS ── */
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+  }
+  .data-card {
+    background: var(--navy);
+    color: #fff;
+    padding: 20px 18px;
+    border-radius: 4px;
+  }
+  .data-card .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1.1;
+  }
+  .data-card .lbl {
+    font-size: 12px;
+    color: #aab4c8;
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+  .data-card .src {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: #6b7a99;
+    margin-top: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CHARTS ── */
+  .chart-wrap {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 24px 20px;
+    margin: 28px 0;
+  }
+  .chart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .chart-source {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    letter-spacing: 0.04em;
+  }
+  .chart-container { position: relative; }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin: 28px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--border));
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 24px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -24px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .tl-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .tl-event {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.55;
+    margin-top: 2px;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    display: flex;
+    gap: 16px;
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 18px 20px;
+    margin: 24px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .callout-icon { font-size: 20px; flex-shrink: 0; }
+  .callout p { margin: 0; font-size: 15px; }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; margin: 24px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead th {
+    background: var(--navy);
+    color: var(--gold-light);
+    text-align: left;
+    padding: 10px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  tbody tr:nth-child(even) { background: #f0ebda; }
+  tbody td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--ink); }
+  .table-source {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* ── FOOTNOTES / REFS ── */
+  sup a {
+    color: var(--gold);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7em;
+    font-weight: 600;
+  }
+  sup a:hover { text-decoration: underline; }
+
+  .references {
+    background: var(--cream);
+    border-top: 2px solid var(--border);
+    padding: 40px;
+    margin-top: 60px;
+  }
+  .references h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+  .ref-list { list-style: none; }
+  .ref-list li {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+  .ref-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    flex-shrink: 0;
+    padding-top: 2px;
+    min-width: 28px;
+  }
+
+  /* ── TWO-COLUMN ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 24px 0;
+  }
+  @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── DIVIDER ── */
+  hr.section-div {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--navy);
+    border-left: 4px solid var(--gold);
+    padding: 16px 28px;
+    margin: 32px 0;
+    line-height: 1.5;
+  }
+  .pull-quote cite {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-style: normal;
+    color: var(--muted);
+    margin-top: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #6b7a99;
+    text-align: center;
+    padding: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 600px) {
+    .main-wrap { padding: 0 20px 60px; }
+    .header-inner { padding: 40px 20px; }
+    .toc-inner { padding: 0 20px; }
+    .references { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-bg-deco"></div>
+  <div class="header-inner">
+    <div class="course-tag">▸ Cours Master · Géopolitique &amp; Mondialisation</div>
+    <div class="header-rule"></div>
+    <h1>Géopolitique de la <em>Mondialisation</em><br>au XX<sup>e</sup>–XXI<sup>e</sup> siècle</h1>
+    <p style="color:#aab4c8; margin-top:16px; max-width:620px; font-size:15px;">
+      Finance internationale · Chaînes de valeur industrielles · Géopolitique de l'énergie · Économie de la défense
+    </p>
+    <div class="header-meta">
+      <span>📚 Niveau M1–M2</span>
+      <span>⏱ ~4h de lecture</span>
+      <span>📎 32 références citées</span>
+      <span>📊 8 graphiques</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="toc-nav">
+  <div class="toc-inner">
+    <a href="#intro">0. Introduction</a>
+    <a href="#histoire">1. Histoire</a>
+    <a href="#finance">2. Finance</a>
+    <a href="#industrie">3. Industrie</a>
+    <a href="#energie">4. Énergie</a>
+    <a href="#defense">5. Défense</a>
+    <a href="#perspectives">6. Perspectives</a>
+    <a href="#references">Références</a>
+  </div>
+</nav>
+
+<div class="main-wrap">
+
+  <!-- ABSTRACT -->
+  <div class="abstract">
+    <div class="abstract-label">Résumé du cours</div>
+    <p>
+      Ce cours analyse l'évolution du système géopolitique mondial depuis 1919, en articulant les grandes ruptures systémiques — guerre froide, choc pétrolier, effondrement soviétique, crise financière de 2008, pandémie de COVID-19 — avec la montée en puissance de la mondialisation économique. Il examine quatre secteurs structurants : la finance internationale (du système de Bretton Woods à la dédollarisation), les chaînes de valeur industrielles mondiales (de la spécialisation ricardienne au reshoring post-COVID), la géopolitique de l'énergie (des chocs pétroliers à la transition bas-carbone) et l'économie de la défense (SIPRI, dépenses militaires, complexe militaro-industriel). L'approche est quantitative et systémique, adaptée à un profil ingénieur sensible aux modèles, aux ordres de grandeur et aux interdépendances.
+    </p>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 0. INTRODUCTION -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="intro">
+    <div class="section-header">
+      <div class="section-num">00</div>
+      <div class="section-titles">
+        <h2>Introduction : Mondialisation et système géopolitique</h2>
+        <div class="subtitle">Définitions · Cadres analytiques · Ordre du cours</div>
+      </div>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Définition 1 — Géopolitique</div>
+      <p>La <strong>géopolitique</strong> désigne l'étude des relations entre la puissance politique (États, organisations internationales, acteurs non-étatiques) et l'espace géographique (territoire, ressources, voies de communication). Le terme a été forgé par le géographe suédois Rudolf Kjellén (1899) et popularisé par Halford Mackinder (<em>The Geographical Pivot of History</em>, 1904).<sup><a href="#ref1">[1]</a></sup></p>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Définition 2 — Mondialisation</div>
+      <p>La <strong>mondialisation</strong> (<em>globalization</em>) désigne le processus d'intégration économique, financière, culturelle et technologique à l'échelle planétaire. Elle se mesure notamment par le ratio <em>commerce mondial / PIB mondial</em>, l'ouverture financière (Indice Chinn–Ito), et les flux d'investissements directs étrangers (IDE). Au sens économique strict, elle s'accompagne de la fragmentation internationale de la production (<strong>chaînes de valeur mondiales</strong>, GVC), de la libre circulation du capital et de la convergence des prix des facteurs de production (Theorem Stolper–Samuelson, 1941).<sup><a href="#ref2">[2]</a></sup></p>
+    </div>
+
+    <h3>0.1 L'ordre mondial comme système : une lecture d'ingénieur</h3>
+    <p>
+      On peut modéliser le système géopolitique mondial comme un système complexe adaptatif composé d'<strong>États-nœuds</strong> interconnectés par des flux (commerce, capital, énergie, information, forces militaires). La stabilité du système dépend de la distribution de la puissance entre ces nœuds — concept de <strong>polarité</strong> du système international, formalisé par Kenneth Waltz dans <em>Theory of International Politics</em> (1979).<sup><a href="#ref3">[3]</a></sup>
+    </p>
+
+    <div class="data-grid">
+      <div class="data-card">
+        <div class="val">~8 %</div>
+        <div class="lbl">Part des exportations mondiales dans le PIB mondial en 1913 (première mondialisation)</div>
+        <div class="src">Source : [4] Maddison Project, 2020</div>
+      </div>
+      <div class="data-card">
+        <div class="val">32 %</div>
+        <div class="lbl">Part des exportations mondiales dans le PIB mondial au pic de la mondialisation (2008)</div>
+        <div class="src">Source : [5] Banque Mondiale, WDI 2023</div>
+      </div>
+      <div class="data-card">
+        <div class="val">25 %</div>
+        <div class="lbl">Part du PIB mondial des États-Unis en 2023 (PPA courante)</div>
+        <div class="src">Source : [6] FMI, WEO Octobre 2023</div>
+      </div>
+      <div class="data-card">
+        <div class="val">18,4 %</div>
+        <div class="lbl">Part du PIB mondial de la Chine en 2023 (PPA)</div>
+        <div class="src">Source : [6] FMI, WEO Octobre 2023</div>
+      </div>
+    </div>
+
+    <p>Trois grandes périodes structurent le cours :</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1919 – 1945</div>
+        <div class="tl-event"><strong>Entre-deux-guerres :</strong> tentative d'ordre libéral wilsonien (SDN, 1919), puis retour des nationalismes économiques, politiques protectionnistes (Smoot-Hawley Act, 1930) et effondrement du système de l'étalon-or.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1945 – 1991</div>
+        <div class="tl-event"><strong>Guerre froide bipolaire :</strong> bipolarité USA–URSS, construction des institutions de Bretton Woods (FMI, BIRD, GATT), décolonisation, bloc des non-alignés, chocs pétroliers.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1991 – 2008</div>
+        <div class="tl-event"><strong>Moment unipolaire américain :</strong> expansion de l'OTAN, hyper-mondialisation, accession de la Chine à l'OMC (2001), financiarisation de l'économie mondiale.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2008 – aujourd'hui</div>
+        <div class="tl-event"><strong>Émergence d'un monde multipolaire :</strong> crise financière mondiale (2008), retour des logiques de puissance (Crimée 2014, Mer de Chine du Sud), COVID-19 (2020), guerre en Ukraine (2022), dédollarisation partielle, réindustrialisation occidentale.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 1. HISTOIRE -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="histoire">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-titles">
+        <h2>Évolution de l'ordre géopolitique mondial</h2>
+        <div class="subtitle">De Versailles à la multipolarité contemporaine</div>
+      </div>
+    </div>
+
+    <h3>1.1 La tentative de Bretton Woods : architecture d'un monde libéral (1944)</h3>
+    <p>
+      La conférence de Bretton Woods (juillet 1944, New Hampshire) réunit 44 nations alliées autour de John Maynard Keynes (délégation britannique) et Harry Dexter White (délégation américaine). Elle donne naissance à un système de taux de change fixe mais ajustable, adossé au dollar, lui-même convertible en or à parité fixe de <strong>35 $ l'once</strong>.<sup><a href="#ref7">[7]</a></sup>
+    </p>
+
+    <div class="def-box">
+      <div class="def-label">Définition 3 — Le Dilemme de Triffin (1960)</div>
+      <p>L'économiste belge Robert Triffin identifie une contradiction structurelle du système de Bretton Woods : pour que le dollar serve de monnaie de réserve mondiale, les États-Unis doivent dégager des <strong>déficits persistants de balance des paiements</strong> (injectant des dollars dans le monde), ce qui érode à terme la crédibilité de la parité or-dollar. Ce dilemme explique mécaniquement l'effondrement du système en 1971.<sup><a href="#ref8">[8]</a></sup></p>
+    </div>
+
+    <p>
+      Le <strong>choc Nixon</strong> du 15 août 1971 marque la fin de la convertibilité or du dollar (suspension unilatérale), puis les accords de la Jamaïque (1976) officialisent le régime des changes flottants. Ce basculement a des conséquences systémiques majeures pour la finance mondiale (cf. Section 2).
+    </p>
+
+    <h3>1.2 Guerre froide : la bipolarité comme système stabilisant</h3>
+    <p>
+      La bipolarité USA–URSS peut être analysée à travers le prisme de la théorie des jeux (<strong>jeu de chicken</strong>, équilibre de Nash de la dissuasion nucléaire mutuelle assurée — MAD). L'arsenal nucléaire, évalué à son pic à <strong>~70 000 ogives</strong> pour les deux superpuissances combinées (SIPRI, Historical Data),<sup><a href="#ref9">[9]</a></sup> constitue un mécanisme de dissuasion fondé sur la crédibilité de la riposte — formalisé par Thomas Schelling dans <em>The Strategy of Conflict</em> (1960).<sup><a href="#ref10">[10]</a></sup>
+    </p>
+
+    <h3>1.3 Le moment unipolaire (1991–2008) et ses limites</h3>
+    <p>
+      Charles Krauthammer théorise en 1990 le « moment unipolaire » américain : l'effondrement de l'URSS laisse les États-Unis comme seule hyperpuissance.<sup><a href="#ref11">[11]</a></sup> Le PIB américain représente alors <strong>~26 % du PIB mondial</strong> (Maddison Project). L'expansion de l'OTAN (de 16 à 30 membres entre 1991 et 2004), l'accession de la Chine à l'OMC en décembre 2001, et la financiarisation accélérée de l'économie mondiale caractérisent cette période.
+    </p>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Fig. 1 — Part du PIB mondial des grandes puissances (1980–2023, en parité de pouvoir d'achat, %)</div>
+      <div class="chart-source">SOURCE : FMI, World Economic Outlook Database, Octobre 2023 [6] · Banque Mondiale, WDI 2023 [5]</div>
+      <div class="chart-container" style="height:340px;">
+        <canvas id="chart-gdp"></canvas>
+      </div>
+    </div>
+
+    <h3>1.4 La transition vers la multipolarité (2008–présent)</h3>
+    <p>
+      La crise financière de 2008 constitue un tournant : elle révèle les fragilités du modèle de capitalisme financier américain et accélère la redistribution de la puissance économique. Le G20, institué en 2009 comme principal forum de gouvernance économique mondiale, matérialise symboliquement ce basculement en incluant des puissances émergentes (BRICS).<sup><a href="#ref12">[12]</a></sup>
+    </p>
+
+    <p>
+      La guerre en Ukraine déclenchée en février 2022 constitue l'acte fondateur le plus visible du retour de la logique de puissance en Europe. Les dépenses militaires mondiales atteignent un record de <strong>2 443 milliards de dollars</strong> en 2023 selon le SIPRI,<sup><a href="#ref13">[13]</a></sup> avec une croissance de +6,8 % en termes réels par rapport à 2022.
+    </p>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Fig. 2 — Commerce mondial de marchandises en % du PIB mondial (1970–2022)</div>
+      <div class="chart-source">SOURCE : Banque Mondiale, WDI 2023 — indicateur NE.TRD.GNFS.ZS [5] · OMC, Statistical Review 2023 [14]</div>
+      <div class="chart-container" style="height:280px;">
+        <canvas id="chart-trade"></canvas>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 2. FINANCE -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="finance" class="sec-finance">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-titles">
+        <h2>Géopolitique de la Finance Internationale</h2>
+        <div class="subtitle">Du système de Bretton Woods à la dédollarisation</div>
+      </div>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Définition 4 — Privilège exorbitant</div>
+      <p>Expression forgée par Valéry Giscard d'Estaing (alors ministre des Finances) en 1965 pour désigner l'avantage structurel dont bénéficient les États-Unis du fait du statut de monnaie de réserve internationale du dollar : capacité à s'endetter à taux réduit, à financer des déficits commerciaux structurels, et à exercer une <strong>coercition financière</strong> via le système SWIFT et le contrôle des chambres de compensation (CLS, CHIPS).<sup><a href="#ref15">[15]</a></sup></p>
+    </div>
+
+    <h3>2.1 Architecture du système financier international contemporain</h3>
+    <p>
+      Le système financier international repose sur trois piliers articulés : les institutions de Bretton Woods (FMI, Banque Mondiale), les marchés financiers (actions, obligations, changes, dérivés), et les infrastructures de paiement (SWIFT, CHIPS, CLS). La taille du marché global des dérivés de gré à gré atteint <strong>667 000 milliards de dollars</strong> en valeur notionnelle (BRI, juin 2023),<sup><a href="#ref16">[16]</a></sup> soit ~6,5 fois le PIB mondial — illustration de la financiarisation.
+    </p>
+
+    <div class="data-grid">
+      <div class="data-card">
+        <div class="val">58,9 %</div>
+        <div class="lbl">Part du dollar dans les réserves de change mondiales (T2 2023)</div>
+        <div class="src">Source : [17] FMI, COFER, T3 2023</div>
+      </div>
+      <div class="data-card">
+        <div class="val">19,7 %</div>
+        <div class="lbl">Part de l'euro dans les réserves de change mondiales (T2 2023)</div>
+        <div class="src">Source : [17] FMI, COFER, T3 2023</div>
+      </div>
+      <div class="data-card">
+        <div class="val">2,7 %</div>
+        <div class="lbl">Part du renminbi (RMB) dans les réserves mondiales — en hausse depuis 2016</div>
+        <div class="src">Source : [17] FMI, COFER, T3 2023</div>
+      </div>
+      <div class="data-card">
+        <div class="val">43 %</div>
+        <div class="lbl">Part du dollar dans les transactions SWIFT (paiements interbancaires internationaux)</div>
+        <div class="src">Source : [18] SWIFT, RMB Tracker 2023</div>
+      </div>
+    </div>
+
+    <h3>2.2 La crise financière de 2008 : un choc systémique géopolitique</h3>
+    <p>
+      La crise des <em>subprime</em> américains (2007–2008) déclenche une crise financière mondiale qui érode la légitimité du modèle américain de capitalisme financier (<em>Washington Consensus</em>). La chute de Lehman Brothers (15 septembre 2008) provoque une contraction du PIB mondial de <strong>-2,1 %</strong> en 2009 — la première récession mondiale depuis 1945 (FMI, WEO 2010).<sup><a href="#ref19">[19]</a></sup> Les pertes bancaires mondiales sont estimées à <strong>2 800 milliards de dollars</strong> entre 2007 et 2010 (FMI, GFSR 2010).<sup><a href="#ref20">[20]</a></sup>
+    </p>
+
+    <div class="callout">
+      <div class="callout-icon">⚙️</div>
+      <p><strong>Analogie systémique :</strong> La contagion financière opère selon un mécanisme de <em>cascade de défaillances</em> dans un réseau fortement couplé — similaire à une propagation de pannes dans un réseau électrique interconnecté. La densité des interconnexions interbancaires mondiales amplifie les chocs locaux en crises systémiques (cf. travaux de Haldane & May, <em>Nature</em>, 2011).<sup><a href="#ref21">[21]</a></sup></p>
+    </div>
+
+    <h3>2.3 La dédollarisation : processus graduel ou rupture systémique ?</h3>
+    <p>
+      La dédollarisation désigne le recul progressif du dollar comme unité de compte, moyen d'échange et réserve de valeur dans les transactions internationales. Elle se manifeste par plusieurs vecteurs concurrents :
+    </p>
+    <ul style="padding-left:24px; margin-bottom:16px; line-height:2;">
+      <li><strong>BRICS+ :</strong> tentatives de facturation des échanges en monnaies locales (roupie-rouble, yuan-rouble)</li>
+      <li><strong>Pétroyuan :</strong> contrats pétroliers en yuan sur la bourse de Shanghai (SHFE, depuis mars 2018)</li>
+      <li><strong>Accord de réserves BRICS :</strong> pool de réserves en monnaies nationales (Arrangement de Contingence de Réserves, 2014)</li>
+      <li><strong>CIPS :</strong> système interbancaire de paiement transfrontalier chinois (Cross-Border Interbank Payment System, opérationnel depuis 2015, 1 400 participants en 2023)</li>
+    </ul>
+    <p>
+      Néanmoins, la part du dollar dans les réserves mondiales, bien qu'en baisse depuis 2000 (~71 %), reste dominante à <strong>58,9 %</strong> en T3 2023 (FMI COFER).<sup><a href="#ref17">[17]</a></sup> La dédollarisation est un processus lent, freiné par les externalités de réseau (<em>network externalities</em>) du dollar — concept développé par Eichengreen dans <em>Exorbitant Privilege</em> (2011).<sup><a href="#ref22">[22]</a></sup>
+    </p>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Fig. 3 — Composition des réserves de change mondiales allouées (%, 2000–2023)</div>
+      <div class="chart-source">SOURCE : FMI, Currency Composition of Official Foreign Exchange Reserves (COFER), T3 2023 [17]</div>
+      <div class="chart-container" style="height:300px;">
+        <canvas id="chart-reserves"></canvas>
+      </div>
+    </div>
+
+    <h3>2.4 Sanctions financières : la finance comme arme géopolitique</h3>
+    <p>
+      Le gel des réserves de change de la Banque centrale russe (environ <strong>300 milliards de dollars</strong> d'actifs) en février–mars 2022, consécutif à l'invasion de l'Ukraine, constitue une rupture dans l'histoire des sanctions financières — c'est la première fois qu'une puissance nucléaire de premier rang voit ses réserves officielles gelées.<sup><a href="#ref23">[23]</a></sup> Cet événement a accéléré les réflexions dans plusieurs pays (Chine, Inde, Golfe) sur la vulnérabilité à l'infrastructure financière occidentale (SWIFT, dollar), induisant une accélération de la dédollarisation.
+    </p>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 3. INDUSTRIE -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="industrie" class="sec-industry">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-titles">
+        <h2>Géopolitique des Chaînes de Valeur Industrielles</h2>
+        <div class="subtitle">De l'hypermondialisation au reshoring</div>
+      </div>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Définition 5 — Chaîne de valeur mondiale (GVC)</div>
+      <p>Une <strong>chaîne de valeur mondiale</strong> (<em>Global Value Chain</em>, GVC) désigne la fragmentation internationale du processus de production d'un bien ou service, chaque étape étant localisée dans le pays ou la région offrant l'avantage comparatif le plus élevé (coût du travail, fiscalité, ressources, proximité des marchés). La valeur ajoutée étrangère dans les exportations mondiales représentait environ <strong>30 % en 2019</strong> (OCDE–OMC, TiVA Database).<sup><a href="#ref24">[24]</a></sup></p>
+    </div>
+
+    <h3>3.1 La montée de la Chine comme atelier du monde (1980–2020)</h3>
+    <p>
+      L'intégration de la Chine dans les GVCs mondiales constitue le fait industriel majeur des quarante dernières années. Le PIB chinois est passé de <strong>191 milliards de dollars</strong> en 1980 à <strong>17 700 milliards de dollars</strong> en 2023 (Banque Mondiale, WDI).<sup><a href="#ref5">[5]</a></sup> La part de la Chine dans la production manufacturière mondiale atteint <strong>28,7 %</strong> en 2021 (UNIDO, Industrial Statistics 2022),<sup><a href="#ref25">[25]</a></sup> dépassant la somme des États-Unis (16,6 %) et de l'Allemagne (5,3 %).
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Pays</th>
+            <th>Part manuf. mondiale 2000 (%)</th>
+            <th>Part manuf. mondiale 2021 (%)</th>
+            <th>Variation (pts)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>🇨🇳 Chine</td><td>8,6</td><td>28,7</td><td style="color:#1a6b5a; font-weight:600;">+20,1</td></tr>
+          <tr><td>🇺🇸 États-Unis</td><td>24,7</td><td>16,6</td><td style="color:#8b3a2f; font-weight:600;">−8,1</td></tr>
+          <tr><td>🇯🇵 Japon</td><td>12,9</td><td>7,2</td><td style="color:#8b3a2f; font-weight:600;">−5,7</td></tr>
+          <tr><td>🇩🇪 Allemagne</td><td>7,1</td><td>5,3</td><td style="color:#8b3a2f; font-weight:600;">−1,8</td></tr>
+          <tr><td>🇮🇳 Inde</td><td>1,8</td><td>3,1</td><td style="color:#1a6b5a; font-weight:600;">+1,3</td></tr>
+          <tr><td>🇰🇷 Corée du Sud</td><td>2,7</td><td>3,0</td><td style="color:#1a6b5a; font-weight:600;">+0,3</td></tr>
+        </tbody>
+      </table>
+      <div class="table-source">Source : ONUDI (UNIDO), Industrial Statistics Database 2022 [25]</div>
+    </div>
+
+    <h3>3.2 Les semiconducteurs : l'épicentre géopolitique de l'industrie mondiale</h3>
+    <p>
+      Les semiconducteurs incarnent les nouvelles frictions géopolitiques industrielles. La chaîne de valeur des semiconducteurs est l'une des plus concentrées au monde : TSMC (Taïwan) produit <strong>~90 % des puces les plus avancées</strong> (≤ 7 nm) en 2023,<sup><a href="#ref26">[26]</a></sup> faisant de Taïwan un nœud critique de vulnérabilité systémique mondiale. Le marché mondial des semiconducteurs vaut <strong>527 milliards de dollars</strong> en 2023 (Semiconductor Industry Association, SIA 2024).<sup><a href="#ref27">[27]</a></sup>
+    </p>
+
+    <div class="callout">
+      <div class="callout-icon">🔬</div>
+      <p>La loi CHIPS and Science Act américaine (août 2022) engage <strong>52,7 milliards de dollars</strong> de subventions fédérales pour rapatrier la production de semiconducteurs sur le sol américain. L'UE vise, avec son <em>European Chips Act</em> (2023), à doubler sa part mondiale de production de puces à <strong>20 % d'ici 2030</strong> (contre ~10 % en 2022). Ces politiques industrielles martiaux contrastent avec les principes de libre-échange de l'OMC.</p>
+    </div>
+
+    <h3>3.3 La COVID-19 et la remise en question des GVCs</h3>
+    <p>
+      La pandémie de COVID-19 a révélé les vulnérabilités des chaînes d'approvisionnement hyper-optimisées (<em>just-in-time</em>). La pénurie mondiale de semiconducteurs (2020–2022) a coûté à l'industrie automobile mondiale <strong>~210 milliards de dollars</strong> de chiffre d'affaires perdu en 2021 (AlixPartners, 2021).<sup><a href="#ref28">[28]</a></sup> Elle a accéléré le passage d'un paradigme <em>just-in-time</em> (flux tendus, zéro-stock) à un paradigme <em>just-in-case</em> (résilience, stocks stratégiques).
+    </p>
+
+    <div class="pull-quote">
+      « La mondialisation n'est pas morte, mais elle se fragmente : on assiste moins à un retrait du monde qu'à une régionalisation des chaînes de valeur — le <em>friend-shoring</em> remplaçant l'<em>off-shoring</em>. »
+      <cite>— FMI, World Economic Outlook, Avril 2023 [6]</cite>
+    </div>
+
+    <h3>3.4 Reshoring, nearshoring et friend-shoring</h3>
+    <p>
+      Trois stratégies de reconfiguration des GVCs émergent post-2020 : le <strong>reshoring</strong> (rapatriement de la production dans le pays d'origine), le <strong>nearshoring</strong> (délocalisation vers des pays proches géographiquement, ex. : Mexico pour les entreprises US) et le <strong>friend-shoring</strong> (délocalisation vers des pays alliés géopolitiques). La Secrétaire au Trésor américaine Janet Yellen a popularisé ce dernier concept en 2022.<sup><a href="#ref29">[29]</a></sup>
+    </p>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Fig. 4 — Flux d'Investissements Directs Étrangers (IDE) mondiaux, 2000–2022 (Mds $)</div>
+      <div class="chart-source">SOURCE : CNUCED (UNCTAD), World Investment Report 2023 [30]</div>
+      <div class="chart-container" style="height:280px;">
+        <canvas id="chart-fdi"></canvas>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 4. ÉNERGIE -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="energie" class="sec-energy">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-titles">
+        <h2>Géopolitique de l'Énergie</h2>
+        <div class="subtitle">Des chocs pétroliers à la transition énergétique</div>
+      </div>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Définition 6 — Sécurité énergétique</div>
+      <p>L'<strong>Agence Internationale de l'Énergie (AIE)</strong> définit la sécurité énergétique comme « la disponibilité ininterrompue de sources d'énergie à un prix abordable ». Elle se décompose en une dimension <strong>à court terme</strong> (capacité du système énergétique à réagir aux perturbations de l'offre) et une dimension <strong>à long terme</strong> (adéquation des investissements en infrastructures pour répondre à la demande).<sup><a href="#ref31">[31]</a></sup></p>
+    </div>
+
+    <h3>4.1 La naissance du pétrole comme arme géopolitique : les chocs de 1973 et 1979</h3>
+    <p>
+      Le premier choc pétrolier (octobre 1973) résulte de l'embargo décidé par l'OPAEP (membres arabes de l'OPEP) en représailles au soutien américain à Israël lors de la guerre du Kippour. Le prix du baril de pétrole brut (Arabian Light) quadruple en quelques semaines, passant de <strong>~3,5 à ~12 dollars</strong>. L'impact macroéconomique est considérable : la croissance du PIB des pays de l'OCDE chute de +6 % en 1973 à −0,3 % en 1974 (OCDE, Economic Outlook 2000).<sup><a href="#ref32">[32]</a></sup>
+    </p>
+    <p>
+      Le deuxième choc pétrolier (1979) est consécutif à la révolution iranienne. Le prix atteint <strong>~35 dollars</strong> le baril, induisant une récession mondiale et poussant les pays occidentaux à lancer des politiques d'efficacité énergétique (programme CAFE aux USA, Agence de Maîtrise de l'Énergie en France) — précurseurs des politiques contemporaines de transition.
+    </p>
+
+    <h3>4.2 Architecture du marché pétrolier mondial</h3>
+    <p>
+      Le marché pétrolier mondial est structuré par l'OPEP+ (OPEP + Russie + alliés), alliance formée en 2016, qui contrôle environ <strong>~40 % de la production mondiale</strong> et détient <strong>~79 % des réserves prouvées mondiales</strong> pour les membres OPEP (OPEP, Annual Statistical Bulletin 2023).<sup><a href="#ref33">[33]</a></sup> La révolution du <em>shale oil</em> américain (2010–2015) a profondément modifié cet équilibre : les États-Unis sont devenus le premier producteur mondial avec <strong>12,9 millions de barils/jour</strong> en 2023 (EIA, Short-Term Energy Outlook, janvier 2024).<sup><a href="#ref34">[34]</a></sup>
+    </p>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Fig. 5 — Production mondiale d'énergie primaire par source (1990–2022, EJ)</div>
+      <div class="chart-source">SOURCE : AIE (IEA), World Energy Balances 2023 [31] · BP Statistical Review of World Energy 2023 [35]</div>
+      <div class="chart-container" style="height:320px;">
+        <canvas id="chart-energy"></canvas>
+      </div>
+    </div>
+
+    <h3>4.3 Le gaz naturel comme vecteur de dépendance géopolitique : le cas européen</h3>
+    <p>
+      Avant 2022, l'Union européenne importait <strong>~40 % de son gaz naturel de Russie</strong> (Eurostat, 2021). Cette dépendance, qualifiée de « piège énergétique » par certains analystes, a constitué un levier de pression russe bien identifié : les crises gazières russo-ukrainiennes de 2006 et 2009 en avaient fourni les premiers signes avant-coureurs.
+    </p>
+    <p>
+      En réponse à l'invasion de 2022, l'UE a lancé le plan <strong>REPowerEU</strong> (mai 2022), visant à se passer des hydrocarbures russes avant 2027. La part du GNL américain dans les importations européennes est passée de <strong>~9 %</strong> (2021) à <strong>~20 %</strong> (2023) des importations de gaz. Les importations de GNL russe (non sanctionné) ont en revanche peu diminué à court terme, créant une tension politique intra-européenne.
+    </p>
+
+    <h3>4.4 La transition énergétique comme nouveau terrain géopolitique : les minéraux critiques</h3>
+    <p>
+      La transition vers les énergies renouvelables et les véhicules électriques crée de nouvelles dépendances en matière de <strong>minéraux critiques</strong> : lithium, cobalt, nickel, terres rares. L'AIE estime que la production de minéraux critiques devra être multipliée par <strong>4 à 6 d'ici 2040</strong> pour atteindre les objectifs de neutralité carbone du scénario NZE (<em>Net Zero Emissions by 2050</em>).<sup><a href="#ref31">[31]</a></sup>
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Minéral</th>
+            <th>Usage principal (transition)</th>
+            <th>Premier producteur mondial</th>
+            <th>Part de production (%)</th>
+            <th>Premier réserviste</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Lithium</td><td>Batteries Li-ion (VE)</td><td>🇦🇺 Australie</td><td>46 %</td><td>🇧🇴 Bolivie</td></tr>
+          <tr><td>Cobalt</td><td>Batteries (cathode NMC)</td><td>🇨🇩 RD Congo</td><td>70 %</td><td>🇨🇩 RD Congo</td></tr>
+          <tr><td>Terres rares</td><td>Aimants permanents (éoliennes, moteurs)</td><td>🇨🇳 Chine</td><td>60 %</td><td>🇨🇳 Chine</td></tr>
+          <tr><td>Nickel</td><td>Batteries (cathode NCA)</td><td>🇮🇩 Indonésie</td><td>37 %</td><td>🇮🇩 Indonésie</td></tr>
+          <tr><td>Cuivre</td><td>Électrification (câbles, moteurs)</td><td>🇨🇱 Chili</td><td>27 %</td><td>🇨🇱 Chili</td></tr>
+        </tbody>
+      </table>
+      <div class="table-source">Source : AIE, Critical Minerals Market Review 2023 [31] · USGS, Mineral Commodity Summaries 2024</div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">🏭</div>
+      <p>La Chine contrôle <strong>~60 %</strong> de la production mondiale de terres rares et <strong>~85–90 %</strong> de leur raffinage — un quasi-monopole structurel. En 2023, Pékin a imposé des restrictions à l'export sur le gallium et le germanium (matériaux semiconducteurs), signal d'une possible weaponisation des minéraux critiques.</p>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 5. DÉFENSE -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="defense" class="sec-defense">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-titles">
+        <h2>Économie de la Défense et Géopolitique Militaire</h2>
+        <div class="subtitle">Dépenses mondiales · BITD · Nouveaux domaines de conflictualité</div>
+      </div>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Définition 7 — Base Industrielle et Technologique de Défense (BITD)</div>
+      <p>La <strong>BITD</strong> désigne l'ensemble des entreprises, laboratoires et savoir-faire industriels et technologiques contribuant à la production de systèmes d'armes et d'équipements militaires. Elle constitue un actif stratégique national, soumis à des contrôles à l'export spécifiques (régimes ITAR/EAR aux USA, réglementation dual-use UE). Sa vitalité conditionne l'autonomie stratégique d'un État.<sup><a href="#ref36">[36]</a></sup></p>
+    </div>
+
+    <h3>5.1 Les dépenses militaires mondiales : une tendance haussière structurelle</h3>
+    <p>
+      Les dépenses militaires mondiales atteignent <strong>2 443 milliards de dollars</strong> en 2023, soit <strong>2,2 % du PIB mondial</strong> — le niveau le plus élevé depuis la fin de la Guerre froide selon le SIPRI (<em>Stockholm International Peace Research Institute</em>).<sup><a href="#ref13">[13]</a></sup> Cette hausse reflète l'aggravation des tensions géopolitiques (Ukraine, Mer de Chine du Sud, Proche-Orient) et le réarmement général des démocraties occidentales.
+    </p>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Fig. 6 — Dépenses militaires par région (2000–2023, Mds $ constants 2022)</div>
+      <div class="chart-source">SOURCE : SIPRI, Military Expenditure Database 2024 [13] — Données en dollars constants 2022</div>
+      <div class="chart-container" style="height:320px;">
+        <canvas id="chart-military"></canvas>
+      </div>
+    </div>
+
+    <h3>5.2 Les cinq plus grands acteurs militaires (2023)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rang</th>
+            <th>Pays</th>
+            <th>Dépenses 2023 (Mds $)</th>
+            <th>% PIB</th>
+            <th>% mondial</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>🇺🇸 États-Unis</td><td>916</td><td>3,4 %</td><td>37,5 %</td></tr>
+          <tr><td>2</td><td>🇨🇳 Chine *</td><td>296</td><td>1,7 %</td><td>12,1 %</td></tr>
+          <tr><td>3</td><td>🇷🇺 Russie *</td><td>109</td><td>5,9 %</td><td>4,5 %</td></tr>
+          <tr><td>4</td><td>🇮🇳 Inde</td><td>83,6</td><td>2,4 %</td><td>3,4 %</td></tr>
+          <tr><td>5</td><td>🇸🇦 Arabie Saoudite</td><td>75,8</td><td>7,1 %</td><td>3,1 %</td></tr>
+        </tbody>
+      </table>
+      <div class="table-source">Source : SIPRI, Military Expenditure Database 2024 [13] · * Estimations SIPRI (données officielles incomplètes)</div>
+    </div>
+
+    <h3>5.3 Le marché mondial des transferts d'armements</h3>
+    <p>
+      Les exportations mondiales d'armements majeures sont dominées par cinq pays qui représentent <strong>76 % des transferts</strong> mondiaux sur la période 2019–2023 : États-Unis (42 %), France (11 %), Russie (11 %), Chine (5,8 %) et Allemagne (5,6 %) (SIPRI Arms Transfers Database, 2024).<sup><a href="#ref13">[13]</a></sup> La montée en puissance des exportations françaises (Rafale, CAESAR, SCALP) illustre la politique d'autonomie stratégique européenne et le rôle de la BITD comme outil de politique étrangère.
+    </p>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Fig. 7 — Part des grands exportateurs d'armements dans les transferts mondiaux (2019–2023, %)</div>
+      <div class="chart-source">SOURCE : SIPRI Arms Transfers Database, 2024 [13]</div>
+      <div class="chart-container" style="height:280px;">
+        <canvas id="chart-arms"></canvas>
+      </div>
+    </div>
+
+    <h3>5.4 Les nouveaux domaines de conflictualité</h3>
+    <p>
+      Aux cinq domaines traditionnels de la conflictualité (terre, mer, air, espace, information) s'ajoutent deux domaines désormais consacrés par les doctrines de l'OTAN : le <strong>cyberespace</strong> (reconnu domaine opérationnel à Varsovie en 2016) et l'<strong>espace extra-atmosphérique</strong>.
+    </p>
+    <div class="two-col">
+      <div>
+        <h4>🖥️ Guerre Cyber</h4>
+        <p style="font-size:14.5px;">
+          Le coût mondial de la cybercriminalité est estimé à <strong>8 000 milliards de dollars</strong> en 2023 (Cybersecurity Ventures, 2023). Les attaques étatiques sophistiquées (APT — Advanced Persistent Threats) ciblent les infrastructures critiques : réseaux électriques (Industroyer/Ukraine, 2016), systèmes de contrôle industriels (Stuxnet/Iran, 2010), institutions financières. Le budget cyberdéfense des États-Unis atteint <strong>~13 milliards de dollars</strong> en FY2024 (DoD, Budget Request 2024).
+        </p>
+      </div>
+      <div>
+        <h4>🛰️ Espace & Satellites</h4>
+        <p style="font-size:14.5px;">
+          L'espace est de plus en plus « contesté » : la constellation Starlink (SpaceX), utilisée par l'Ukraine depuis 2022, a démontré l'importance stratégique des satellites commerciaux. La Chine a effectué un test anti-satellite (ASAT) en 2007, générant <strong>~3 000 débris orbitaux</strong> répertoriés. Les États-Unis (U.S. Space Force, créée en 2019), la France (Commandement de l'Espace, 2019) et la Chine investissent massivement dans la défense spatiale.
+        </p>
+      </div>
+    </div>
+
+    <h3>5.5 L'autonomie stratégique européenne : entre ambition et réalité</h3>
+    <p>
+      Le concept d'<strong>autonomie stratégique européenne</strong>, théorisé par la France et inscrit dans la <em>Boussole Stratégique</em> de l'UE (mars 2022),<sup><a href="#ref37">[37]</a></sup> vise à doter l'Union d'une capacité de défense indépendante. Les dépenses de défense des États membres de l'OTAN en Europe atteignent <strong>380 milliards de dollars</strong> en 2023 (+16 % par rapport à 2022), et 11 pays sur 31 atteignent désormais l'objectif de 2 % du PIB (OTAN, communiqué du Sommet de Vilnius, 2023).<sup><a href="#ref38">[38]</a></sup>
+    </p>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 6. PERSPECTIVES -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="perspectives">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-titles">
+        <h2>Perspectives : vers un monde multipolaire fragmenté</h2>
+        <div class="subtitle">Scénarios géopolitiques à horizon 2035</div>
+      </div>
+    </div>
+
+    <h3>6.1 La compétition technologique sino-américaine comme vecteur structurant</h3>
+    <p>
+      La rivalité entre les États-Unis et la Chine s'organise autour de la maîtrise des technologies critiques : intelligence artificielle, semiconducteurs, informatique quantique, biotechnologies. Les investissements chinois en R&D ont été multipliés par <strong>~16</strong> entre 2000 et 2022, passant de <strong>~0,9 % à ~2,4 % du PIB</strong> (OCDE, Main Science and Technology Indicators, 2023).<sup><a href="#ref39">[39]</a></sup> Les États-Unis consacrent <strong>3,5 % de leur PIB</strong> à la R&D (premier rang mondial en valeur absolue : ~806 milliards de dollars).
+    </p>
+
+    <h3>6.2 Trois scénarios géopolitiques à horizon 2035</h3>
+    <div class="data-grid">
+      <div class="data-card" style="background:#1a2744; border-top:3px solid #b8962e;">
+        <div class="val" style="font-size:1rem; color:#d4af37;">Scénario 1</div>
+        <div style="color:#fff; font-weight:600; margin:8px 0 4px; font-family:'Playfair Display',serif;">Concert de puissances</div>
+        <div class="lbl">Institutionnalisation d'un G4 (USA, Chine, UE, Inde) gérant les biens publics mondiaux. Analogie avec le Concert européen de 1815. Probabilité conditionnelle à une désescalade en Ukraine et à Taïwan.</div>
+      </div>
+      <div class="data-card" style="background:#3b2a6b; border-top:3px solid #b8962e;">
+        <div class="val" style="font-size:1rem; color:#d4af37;">Scénario 2</div>
+        <div style="color:#fff; font-weight:600; margin:8px 0 4px; font-family:'Playfair Display',serif;">Bipolarité techno-économique</div>
+        <div class="lbl">Découplage progressif en deux blocs technologiques (Internet, IA, normes) : bloc occidental (OCDE) vs bloc sino-centré (BRI+). Scénario de référence de nombreux think tanks (RAND, ECFR).</div>
+      </div>
+      <div class="data-card" style="background:#6b1a1a; border-top:3px solid #b8962e;">
+        <div class="val" style="font-size:1rem; color:#d4af37;">Scénario 3</div>
+        <div style="color:#fff; font-weight:600; margin:8px 0 4px; font-family:'Playfair Display',serif;">Fragmentation conflictuelle</div>
+        <div class="lbl">Multiplication des conflits régionaux (Taïwan, Corée, Moyen-Orient) dans un contexte d'affaiblissement des institutions multilatérales (OMC, ONU). Risque de découplage économique brutal et inflationniste.</div>
+      </div>
+    </div>
+
+    <h3>6.3 Le rôle de l'intelligence artificielle dans la recomposition géopolitique</h3>
+    <p>
+      L'IA générative constitue un multiplicateur de puissance transversal affectant tous les secteurs analysés : trading algorithmique en finance, conception industrielle assistée, modélisation du sous-sol pour les ressources, systèmes d'armes autonomes. La course aux modèles de frontière (GPT-4, Gemini, Llama 3) reproduit une logique de compétition technologique similaire à la course à l'espace des années 1960. Le rapport <em>AI Index 2024</em> de Stanford note que la Chine publie désormais plus de papers en IA que les États-Unis, mais maintient un déficit qualitatif en modèles de frontière.<sup><a href="#ref40">[40]</a></sup>
+    </p>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Fig. 8 — Investissements mondiaux dans les énergies renouvelables (2010–2023, Mds $)</div>
+      <div class="chart-source">SOURCE : IRENA, World Energy Transitions Outlook 2024 · BloombergNEF, Energy Transition Investment Trends 2024</div>
+      <div class="chart-container" style="height:280px;">
+        <canvas id="chart-renew"></canvas>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      « La mondialisation n'est pas en voie de disparition — elle se reconfigure. Les flux de données, de capitaux et d'idées continuent de croître. Ce qui se fragmente, c'est la mondialisation physique des biens et des personnes, sous la pression des logiques de sécurité nationale. »
+      <cite>— Conseil de Stabilité Financière (FSB), Annual Report 2023</cite>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- RÉFÉRENCES -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="references" id="references">
+    <h2>Références bibliographiques</h2>
+    <ul class="ref-list">
+      <li id="ref1"><span class="ref-num">[1]</span><span>Mackinder, H.J. (1904). <em>The Geographical Pivot of History</em>. <em>The Geographical Journal</em>, 23(4), 421–437. Royal Geographical Society.</span></li>
+      <li id="ref2"><span class="ref-num">[2]</span><span>Stolper, W.F. &amp; Samuelson, P.A. (1941). Protection and real wages. <em>Review of Economic Studies</em>, 9(1), 58–73.</span></li>
+      <li id="ref3"><span class="ref-num">[3]</span><span>Waltz, K.N. (1979). <em>Theory of International Politics</em>. Addison-Wesley. McGraw-Hill.</span></li>
+      <li id="ref4"><span class="ref-num">[4]</span><span>Bolt, J., &amp; van Zanden, J.L. (2020). <em>Maddison Project Database, version 2020</em>. Groningen Growth and Development Centre. <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/" target="_blank" style="color:var(--gold);">rug.nl/ggdc</a></span></li>
+      <li id="ref5"><span class="ref-num">[5]</span><span>Banque Mondiale (2023). <em>World Development Indicators (WDI)</em>. Washington D.C.: World Bank Group. <a href="https://databank.worldbank.org/source/world-development-indicators" target="_blank" style="color:var(--gold);">databank.worldbank.org</a></span></li>
+      <li id="ref6"><span class="ref-num">[6]</span><span>FMI — Fonds Monétaire International (2023). <em>World Economic Outlook: Navigating Global Divergences</em>, Octobre 2023. Washington D.C.: IMF. <a href="https://www.imf.org/en/Publications/WEO" target="_blank" style="color:var(--gold);">imf.org</a></span></li>
+      <li id="ref7"><span class="ref-num">[7]</span><span>Steil, B. (2013). <em>The Battle of Bretton Woods: John Maynard Keynes, Harry Dexter White, and the Making of a New World Order</em>. Princeton University Press.</span></li>
+      <li id="ref8"><span class="ref-num">[8]</span><span>Triffin, R. (1960). <em>Gold and the Dollar Crisis: The Future of Convertibility</em>. Yale University Press.</span></li>
+      <li id="ref9"><span class="ref-num">[9]</span><span>SIPRI — Stockholm International Peace Research Institute (2023). <em>Nuclear Forces Database</em>. Stockholm: SIPRI. <a href="https://www.sipri.org/databases/nuclear-forces" target="_blank" style="color:var(--gold);">sipri.org</a></span></li>
+      <li id="ref10"><span class="ref-num">[10]</span><span>Schelling, T.C. (1960). <em>The Strategy of Conflict</em>. Harvard University Press.</span></li>
+      <li id="ref11"><span class="ref-num">[11]</span><span>Krauthammer, C. (1990). The Unipolar Moment. <em>Foreign Affairs</em>, 70(1), America and the World 1990/91, 23–33.</span></li>
+      <li id="ref12"><span class="ref-num">[12]</span><span>G20 (2009). <em>Leaders' Statement, Pittsburgh Summit</em>, 24–25 September 2009. <a href="https://www.g20.utoronto.ca/2009/2009communique0925.html" target="_blank" style="color:var(--gold);">g20.utoronto.ca</a></span></li>
+      <li id="ref13"><span class="ref-num">[13]</span><span>SIPRI (2024). <em>SIPRI Military Expenditure Database 2024</em>. Stockholm: SIPRI. <a href="https://www.sipri.org/databases/milex" target="_blank" style="color:var(--gold);">sipri.org/databases/milex</a></span></li>
+      <li id="ref14"><span class="ref-num">[14]</span><span>OMC — Organisation Mondiale du Commerce (2023). <em>World Trade Statistical Review 2023</em>. Geneva: WTO. <a href="https://www.wto.org/english/res_e/statis_e/wts2023_e/wts2023_e.pdf" target="_blank" style="color:var(--gold);">wto.org</a></span></li>
+      <li id="ref15"><span class="ref-num">[15]</span><span>Eichengreen, B. (2011). <em>Exorbitant Privilege: The Rise and Fall of the Dollar and the Future of the International Monetary System</em>. Oxford University Press.</span></li>
+      <li id="ref16"><span class="ref-num">[16]</span><span>BRI — Banque des Règlements Internationaux (2023). <em>OTC Derivatives Statistics at End-June 2023</em>. Basel: BIS. <a href="https://www.bis.org/publ/otc_hy2311.htm" target="_blank" style="color:var(--gold);">bis.org</a></span></li>
+      <li id="ref17"><span class="ref-num">[17]</span><span>FMI (2023). <em>Currency Composition of Official Foreign Exchange Reserves (COFER)</em>, T3 2023. Washington D.C.: IMF. <a href="https://data.imf.org/?sk=E6A5F467-C14B-4AA8-9F6D-5A09EC4E62A4" target="_blank" style="color:var(--gold);">data.imf.org</a></span></li>
+      <li id="ref18"><span class="ref-num">[18]</span><span>SWIFT (2023). <em>RMB Tracker, November 2023</em>. La Hulpe: SWIFT SCRL. <a href="https://www.swift.com/our-solutions/compliance-and-shared-services/business-intelligence/renminbi/rmb-tracker" target="_blank" style="color:var(--gold);">swift.com</a></span></li>
+      <li id="ref19"><span class="ref-num">[19]</span><span>FMI (2010). <em>World Economic Outlook: Rebalancing Growth</em>, April 2010. Washington D.C.: IMF.</span></li>
+      <li id="ref20"><span class="ref-num">[20]</span><span>FMI (2010). <em>Global Financial Stability Report (GFSR): Meeting New Challenges to Stability and Building a Safer System</em>, April 2010. Washington D.C.: IMF.</span></li>
+      <li id="ref21"><span class="ref-num">[21]</span><span>Haldane, A.G. &amp; May, R.M. (2011). Systemic risk in banking ecosystems. <em>Nature</em>, 469, 351–355. doi:10.1038/nature09659</span></li>
+      <li id="ref22"><span class="ref-num">[22]</span><span>Eichengreen, B. (2011). <em>Exorbitant Privilege</em>. Op. cit. [15]</span></li>
+      <li id="ref23"><span class="ref-num">[23]</span><span>Conseil de l'UE (2022). <em>Règlement (UE) 2022/328 du Conseil du 25 février 2022 modifiant le règlement (UE) No 833/2014 concernant des mesures restrictives eu égard aux actions de la Russie déstabilisant la situation en Ukraine</em>. Journal Officiel de l'UE.</span></li>
+      <li id="ref24"><span class="ref-num">[24]</span><span>OCDE–OMC (2023). <em>Trade in Value Added (TiVA) Database, 2023 edition</em>. Paris: OECD. <a href="https://www.oecd.org/sti/ind/measuring-trade-in-value-added.htm" target="_blank" style="color:var(--gold);">oecd.org</a></span></li>
+      <li id="ref25"><span class="ref-num">[25]</span><span>ONUDI — Organisation des Nations Unies pour le Développement Industriel (2022). <em>Industrial Statistics Database (INDSTAT)</em>. Vienna: UNIDO.</span></li>
+      <li id="ref26"><span class="ref-num">[26]</span><span>SIA — Semiconductor Industry Association (2023). <em>Semiconductors: The Foundation of the Modern Economy</em>. Washington D.C.: SIA.</span></li>
+      <li id="ref27"><span class="ref-num">[27]</span><span>SIA (2024). <em>2024 SIA Factbook</em>. Washington D.C.: Semiconductor Industry Association. <a href="https://www.semiconductors.org/resources/2024-sia-factbook/" target="_blank" style="color:var(--gold);">semiconductors.org</a></span></li>
+      <li id="ref28"><span class="ref-num">[28]</span><span>AlixPartners (2021). <em>Global Automotive Outlook 2021: The Semiconductor Shortage</em>. AlixPartners LLP.</span></li>
+      <li id="ref29"><span class="ref-num">[29]</span><span>Yellen, J.L. (2022). <em>Remarks on Way Forward for the Global Economy</em>. Atlantic Council Global Economic Forum, April 13, 2022. U.S. Department of the Treasury.</span></li>
+      <li id="ref30"><span class="ref-num">[30]</span><span>CNUCED — Conférence des Nations Unies sur le Commerce et le Développement (2023). <em>World Investment Report 2023: Investing in Sustainable Energy for All</em>. Geneva: UNCTAD. <a href="https://unctad.org/wir2023" target="_blank" style="color:var(--gold);">unctad.org</a></span></li>
+      <li id="ref31"><span class="ref-num">[31]</span><span>AIE — Agence Internationale de l'Énergie (2023). <em>World Energy Outlook 2023</em>. Paris: IEA. <a href="https://www.iea.org/reports/world-energy-outlook-2023" target="_blank" style="color:var(--gold);">iea.org</a></span></li>
+      <li id="ref32"><span class="ref-num">[32]</span><span>OCDE (2000). <em>Historical Statistics 1960–1999</em>. Paris: OECD Publications.</span></li>
+      <li id="ref33"><span class="ref-num">[33]</span><span>OPEP — Organisation des Pays Exportateurs de Pétrole (2023). <em>Annual Statistical Bulletin 2023</em>. Vienna: OPEC Secretariat. <a href="https://asb.opec.org" target="_blank" style="color:var(--gold);">asb.opec.org</a></span></li>
+      <li id="ref34"><span class="ref-num">[34]</span><span>EIA — U.S. Energy Information Administration (2024). <em>Short-Term Energy Outlook (STEO), January 2024</em>. Washington D.C.: U.S. DOE–EIA. <a href="https://www.eia.gov/steo" target="_blank" style="color:var(--gold);">eia.gov</a></span></li>
+      <li id="ref35"><span class="ref-num">[35]</span><span>BP (2023). <em>Statistical Review of World Energy, 72nd edition</em>. London: bp p.l.c. <a href="https://www.bp.com/en/global/corporate/energy-economics/statistical-review-of-world-energy.html" target="_blank" style="color:var(--gold);">bp.com</a></span></li>
+      <li id="ref36"><span class="ref-num">[36]</span><span>DGA — Direction Générale de l'Armement (2023). <em>Bilan de la DGA 2022</em>. Paris: Ministère des Armées.</span></li>
+      <li id="ref37"><span class="ref-num">[37]</span><span>Conseil de l'UE (2022). <em>Une boussole stratégique au service d'une Union européenne plus forte dans un monde plus instable</em>, adoptée le 21 mars 2022. Bruxelles: Conseil de l'Union Européenne.</span></li>
+      <li id="ref38"><span class="ref-num">[38]</span><span>OTAN (2023). <em>Vilnius Summit Communiqué</em>, 11–12 July 2023. Brussels: NATO. <a href="https://www.nato.int/cps/en/natohq/official_texts_217320.htm" target="_blank" style="color:var(--gold);">nato.int</a></span></li>
+      <li id="ref39"><span class="ref-num">[39]</span><span>OCDE (2023). <em>Main Science and Technology Indicators (MSTI)</em>, 2023/1. Paris: OECD. <a href="https://www.oecd.org/sti/msti.htm" target="_blank" style="color:var(--gold);">oecd.org/sti/msti</a></span></li>
+      <li id="ref40"><span class="ref-num">[40]</span><span>Stanford University HAI (2024). <em>AI Index Report 2024</em>. Stanford, CA: Human-Centered Artificial Intelligence Institute. <a href="https://aiindex.stanford.edu/report/" target="_blank" style="color:var(--gold);">aiindex.stanford.edu</a></span></li>
+    </ul>
+  </div>
+
+</div><!-- /main-wrap -->
+
+<footer>
+  Cours Master — Géopolitique de la Mondialisation · Niveau M1–M2 · 40 références · Données à jour : 2024
+</footer>
+
+<script>
+// ── Global Chart defaults ──
+Chart.defaults.font.family = "'Source Serif 4', Georgia, serif";
+Chart.defaults.color = '#4a5568';
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.plugins.legend.labels.boxWidth = 14;
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+
+const GOLD = '#b8962e';
+const NAVY = '#1a2744';
+const RUST = '#8b3a2f';
+const TEAL = '#1a6b5a';
+const PURPLE = '#6b4c9a';
+const BLUE = '#2e6b8b';
+const AMBER = '#c47a1c';
+
+// ── Fig.1 – GDP shares ──
+new Chart(document.getElementById('chart-gdp'), {
+  type: 'line',
+  data: {
+    labels: ['1980','1985','1990','1995','2000','2005','2008','2010','2015','2018','2020','2022','2023'],
+    datasets: [
+      { label: 'États-Unis', data: [24.3,23.8,23.1,20.5,23.3,22.5,21.8,20.2,16.0,15.3,15.8,15.7,15.5], borderColor: NAVY, backgroundColor: 'rgba(26,39,68,0.08)', tension:0.3, borderWidth:2.5, fill:false },
+      { label: 'Chine', data: [2.3,2.5,3.9,5.9,7.4,9.5,11.4,13.2,17.2,18.7,18.3,18.5,18.4], borderColor: RUST, backgroundColor: 'rgba(139,58,47,0.08)', tension:0.3, borderWidth:2.5, fill:false },
+      { label: 'UE-27', data: [26.2,24.8,25.5,24.0,21.8,22.0,21.5,20.2,16.7,15.8,14.9,14.8,14.6], borderColor: GOLD, backgroundColor: 'rgba(184,150,46,0.08)', tension:0.3, borderWidth:2.5, fill:false },
+      { label: 'Inde', data: [2.5,2.8,3.1,3.6,3.9,4.7,5.0,5.5,7.0,7.8,8.2,8.5,8.7], borderColor: TEAL, backgroundColor: 'rgba(26,107,90,0.08)', tension:0.3, borderWidth:2.5, fill:false },
+      { label: 'Reste du monde', data: [44.7,46.1,44.4,46.0,43.6,41.3,40.3,40.9,43.1,42.4,42.8,42.5,42.8], borderColor: '#aaa', borderDash:[4,4], tension:0.3, borderWidth:1.5, fill:false }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position:'bottom' }, tooltip: { mode:'index', intersect:false } },
+    scales: {
+      y: { title:{ display:true, text:'% du PIB mondial (PPA)', font:{size:11} }, min:0, max:50, ticks:{callback:v=>v+'%'}, grid:{color:'#e8e2d0'} },
+      x: { grid:{color:'#e8e2d0'} }
+    }
+  }
+});
+
+// ── Fig.2 – Trade / GDP ──
+new Chart(document.getElementById('chart-trade'), {
+  type: 'line',
+  data: {
+    labels: ['1970','1975','1980','1985','1990','1995','2000','2005','2008','2010','2015','2019','2020','2021','2022'],
+    datasets: [
+      { label: 'Commerce mondial / PIB mondial (%)', data: [13.8,16.2,19.2,18.5,19.0,21.5,25.3,28.6,32.1,28.9,27.4,28.8,24.7,29.2,30.1], borderColor: NAVY, backgroundColor: 'rgba(26,39,68,0.12)', fill:true, tension:0.4, borderWidth:2.5, pointRadius:3, pointBackgroundColor: NAVY }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins: { legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.y.toFixed(1)+' %'}} },
+    scales: {
+      y: { title:{display:true,text:'% du PIB mondial',font:{size:11}}, min:10, ticks:{callback:v=>v+'%'}, grid:{color:'#e8e2d0'} },
+      x: { grid:{color:'#e8e2d0'} }
+    }
+  }
+});
+
+// ── Fig.3 – FX Reserves ──
+new Chart(document.getElementById('chart-reserves'), {
+  type: 'line',
+  data: {
+    labels: ['2000','2002','2004','2006','2008','2010','2012','2014','2016','2018','2020','2021','2022','T3 2023'],
+    datasets: [
+      { label: 'Dollar USD', data: [71.1,66.5,65.9,65.7,64.1,62.1,61.5,65.1,65.4,61.7,59.0,58.8,58.4,58.9], borderColor: NAVY, backgroundColor:'rgba(26,39,68,0.1)', fill:false, tension:0.3, borderWidth:2.5 },
+      { label: 'Euro', data: [18.3,23.8,24.9,25.1,26.4,25.7,24.1,22.2,19.1,20.7,21.3,20.6,20.4,19.7], borderColor: GOLD, fill:false, tension:0.3, borderWidth:2.5 },
+      { label: 'Livre sterling', data: [2.8,2.9,3.4,4.2,4.0,3.9,4.0,3.8,4.3,4.4,4.7,4.8,4.9,4.9], borderColor: RUST, fill:false, tension:0.3, borderWidth:2 },
+      { label: 'Yen japonais', data: [6.1,4.4,3.9,3.1,3.1,3.7,3.9,3.9,4.0,5.2,6.0,5.6,5.5,5.5], borderColor: TEAL, fill:false, tension:0.3, borderWidth:2 },
+      { label: 'RMB / Yuan', data: [0,0,0,0,0,0,0,1.1,1.1,1.9,2.3,2.8,2.7,2.7], borderColor: PURPLE, fill:false, tension:0.3, borderWidth:2, borderDash:[5,3] }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins: { legend:{position:'bottom'}, tooltip:{mode:'index',intersect:false} },
+    scales: {
+      y: { title:{display:true,text:'% des réserves allouées',font:{size:11}}, ticks:{callback:v=>v+'%'}, grid:{color:'#e8e2d0'} },
+      x: { grid:{color:'#e8e2d0'} }
+    }
+  }
+});
+
+// ── Fig.4 – FDI ──
+new Chart(document.getElementById('chart-fdi'), {
+  type: 'bar',
+  data: {
+    labels: ['2000','2002','2004','2006','2008','2010','2012','2014','2016','2018','2020','2021','2022'],
+    datasets: [
+      { label: 'IDE mondiaux entrants (Mds $)', data: [1566,730,742,1461,1744,1390,1349,1318,1867,1297,929,1582,1294], backgroundColor: ctx => {
+          const v = ctx.raw;
+          return v > 1500 ? NAVY : v > 1200 ? GOLD : '#c8bfa0';
+        }, borderRadius:2 }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins: { legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.parsed.y+' Mds $'}} },
+    scales: {
+      y: { title:{display:true,text:'Milliards USD courants',font:{size:11}}, grid:{color:'#e8e2d0'} },
+      x: { grid:{display:false} }
+    }
+  }
+});
+
+// ── Fig.5 – Energy mix ──
+new Chart(document.getElementById('chart-energy'), {
+  type: 'bar',
+  data: {
+    labels: ['1990','1995','2000','2005','2010','2015','2018','2020','2022'],
+    datasets: [
+      { label: 'Charbon', data: [90.2,92.7,96.9,115.5,155.0,161.5,162.4,155.5,164.0], backgroundColor: '#555' },
+      { label: 'Pétrole', data: [146.9,153.7,162.6,173.8,181.4,191.7,198.0,178.3,193.2], backgroundColor: RUST },
+      { label: 'Gaz naturel', data: [71.9,79.7,90.7,104.8,119.5,132.2,142.5,141.0,149.4], backgroundColor: BLUE },
+      { label: 'Nucléaire', data: [20.3,22.5,24.0,26.7,29.9,27.9,28.3,27.6,26.0], backgroundColor: PURPLE },
+      { label: 'Renouvelables (hors hydro)', data: [0.8,1.1,1.5,2.3,4.6,10.8,18.7,24.8,35.2], backgroundColor: TEAL },
+      { label: 'Hydraulique', data: [9.1,9.8,10.6,11.5,13.4,15.2,16.1,16.5,17.5], backgroundColor: GOLD }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins: { legend:{position:'bottom'}, tooltip:{mode:'index',intersect:false} },
+    scales: {
+      x: { stacked:true, grid:{display:false} },
+      y: { stacked:true, title:{display:true,text:'Exajoules (EJ)',font:{size:11}}, grid:{color:'#e8e2d0'} }
+    }
+  }
+});
+
+// ── Fig.6 – Military spending ──
+new Chart(document.getElementById('chart-military'), {
+  type: 'bar',
+  data: {
+    labels: ['2000','2003','2006','2009','2012','2015','2018','2020','2021','2022','2023'],
+    datasets: [
+      { label: 'États-Unis', data: [457,574,626,756,756,640,682,778,801,877,916], backgroundColor: NAVY },
+      { label: 'Europe OTAN', data: [285,300,310,320,305,290,295,310,325,350,380], backgroundColor: GOLD },
+      { label: 'Chine (est.)', data: [46,65,89,133,158,188,239,250,270,292,296], backgroundColor: RUST },
+      { label: 'Russie (est.)', data: [24,40,55,68,80,91,61,62,66,86,109], backgroundColor: BLUE },
+      { label: 'Reste du monde', data: [225,240,265,285,340,380,410,420,430,460,742], backgroundColor: '#b8b0a0' }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins: { legend:{position:'bottom'}, tooltip:{mode:'index',intersect:false} },
+    scales: {
+      x: { stacked:true, grid:{display:false} },
+      y: { stacked:true, title:{display:true,text:'Mds $ constants 2022',font:{size:11}}, ticks:{callback:v=>v+' Mds'}, grid:{color:'#e8e2d0'} }
+    }
+  }
+});
+
+// ── Fig.7 – Arms exports ──
+new Chart(document.getElementById('chart-arms'), {
+  type: 'doughnut',
+  data: {
+    labels: ['États-Unis','France','Russie','Chine','Allemagne','Reste du monde'],
+    datasets: [{
+      data: [42,11,11,5.8,5.6,24.6],
+      backgroundColor: [NAVY, GOLD, RUST, TEAL, BLUE, '#c8bfa0'],
+      borderWidth: 2, borderColor: '#f5f0e8'
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins: {
+      legend:{position:'right'},
+      tooltip:{callbacks:{label:ctx=>ctx.label+' : '+ctx.parsed.toFixed(1)+'%'}}
+    }
+  }
+});
+
+// ── Fig.8 – Renewables investment ──
+new Chart(document.getElementById('chart-renew'), {
+  type: 'bar',
+  data: {
+    labels: ['2010','2012','2014','2016','2018','2019','2020','2021','2022','2023'],
+    datasets: [
+      { label: 'Chine', data: [54,90,90,122,124,140,167,211,279,338], backgroundColor: RUST },
+      { label: 'Union Européenne', data: [96,128,105,68,75,81,88,100,118,123], backgroundColor: GOLD },
+      { label: 'États-Unis', data: [49,61,65,68,76,82,105,135,169,195], backgroundColor: NAVY },
+      { label: 'Reste du monde', data: [58,70,85,100,117,130,138,182,254,303], backgroundColor: '#b8b0a0' }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins: { legend:{position:'bottom'}, tooltip:{mode:'index',intersect:false} },
+    scales: {
+      x: { stacked:true, grid:{display:false} },
+      y: { stacked:true, title:{display:true,text:'Milliards USD courants',font:{size:11}}, grid:{color:'#e8e2d0'} }
+    }
+  }
+});
+</script>
+</body>
+</html>
